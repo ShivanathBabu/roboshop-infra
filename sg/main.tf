@@ -90,6 +90,41 @@ module "backend_alb" {
   vpc_id = local.vpc
 }
 
+module "mongodb" {
+  source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
+  sg_name = "mongodb"
+  sg_description = "mongodb-sg"
+  project = var.project
+  environment = var.environment
+  vpc_id = local.vpc
+}
+
+module "redis" {
+  source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
+  sg_name = "redis"
+  sg_description = "redis-sg"
+  project = var.project
+  environment = var.environment
+  vpc_id = local.vpc
+}
+
+module "mysql" {
+  source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
+  sg_name = "mysql"
+  sg_description = "mysql-sg"
+  project = var.project
+  environment = var.environment
+  vpc_id = local.vpc
+}
+
+module "rabbitmq" {
+  source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
+  sg_name = "rabbitmq"
+  sg_description = "rabbitmq-sg"
+  project = var.project
+  environment = var.environment
+  vpc_id = local.vpc
+}
 
 
 
@@ -121,7 +156,7 @@ resource "aws_security_group_rule" "bastion_ssh" {
   security_group_id = module.bastion.sg_id
 }
 
-resource "aws_security_group_rule" "bastion_laptop" {
+resource "aws_security_group_rule" "backend_alb_bastion" {
   type = "ingress"
   from_port = "80"
   to_port = "80"
