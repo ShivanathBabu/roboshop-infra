@@ -14,7 +14,7 @@ resource "aws_instance" "vpn" {
     tags = merge(
         local.common_tags,
         {
-            Name = "${var.project}-${var.environment}"
+            Name = "${var.project}-${var.environment}-vpn"
         }
     )
 
