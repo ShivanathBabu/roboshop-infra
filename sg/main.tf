@@ -1,6 +1,6 @@
 module "frontend" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "frontend-allow"
+  sg_name = "frontend"
   sg_description = "allow-all"
   project = var.project
   environment = var.environment
@@ -9,7 +9,7 @@ module "frontend" {
 
 module "catalogue" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "catalogue-allow"
+  sg_name = "catalogue"
   sg_description = "catalogue-allow-all"
   project = var.project
   environment = var.environment
@@ -18,7 +18,7 @@ module "catalogue" {
 
 module "user" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "user-allow"
+  sg_name = "user"
   sg_description = "user-allow-all"
   project = var.project
   environment = var.environment
@@ -27,7 +27,7 @@ module "user" {
 
 module "cart" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "cart-allow"
+  sg_name = "cart"
   sg_description = "cart-allow-all"
   project = var.project
   environment = var.environment
@@ -36,7 +36,7 @@ module "cart" {
 
 module "shipping" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "shipping-allow"
+  sg_name = "shipping"
   sg_description = "shipping-allow-all"
   project = var.project
   environment = var.environment
@@ -45,7 +45,7 @@ module "shipping" {
 
 module "payment" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "payment-allow"
+  sg_name = "payment"
   sg_description = "payment-allow-all"
   project = var.project
   environment = var.environment
@@ -54,7 +54,7 @@ module "payment" {
 
 module "bastion" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "bastion-allow"
+  sg_name = "bastion"
   sg_description = "bastion-allow-all"
   project = var.project
   environment = var.environment
@@ -64,7 +64,7 @@ module "bastion" {
 
 module "vpn" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "vpn-allow"
+  sg_name = "vpn"
   sg_description = "vpn-allow-all"
   project = var.project
   environment = var.environment
@@ -74,7 +74,7 @@ module "vpn" {
 
 module "frontend_alb" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "frontend_alb-allow"
+  sg_name = "frontend_alb"
   sg_description = "frontend-alb-allow-all"
   project = var.project
   environment = var.environment
@@ -83,7 +83,7 @@ module "frontend_alb" {
 
 module "backend_alb" {
   source = "git::https://github.com/ShivanathBabu/roboshop-sg.git"
-  sg_name = "backend_alb-allow"
+  sg_name = "backend_alb"
   sg_description = "backend-alb-allow-all"
   project = var.project
   environment = var.environment
@@ -187,6 +187,15 @@ resource "aws_security_group_rule" "vpn_943" {
   type = "ingress"
   from_port = "943"
   to_port = "943"
+  protocol = "tcp"
+  cidr_blocks = ["0.0.0.0/0"]
+  security_group_id = module.vpn.sg_id
+}
+
+resource "aws_security_group_rule" "vpn_http" {
+  type = "ingress"
+  from_port = "443"
+  to_port = "443"
   protocol = "tcp"
   cidr_blocks = ["0.0.0.0/0"]
   security_group_id = module.vpn.sg_id
